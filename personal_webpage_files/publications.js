@@ -13,18 +13,23 @@
   };
   const entries = Array.from(document.querySelectorAll('.paper'), el => {
     const areas = el.dataset.areas.split('|');
-    const text = ['h3', '.authors', '.venue', '.areas'].map(key => el.querySelector(key).textContent);
-    return {el, areas, text: normalize([...text, ...areas.map(area => synonyms[area] || '')].join(' '))};
+    const venue = normalize(el.querySelector('.venue').textContent).match(/^\S+(?= \d{4}\b)/)?.[0];
+    const text = Array.from(el.querySelectorAll('h3, .authors, .venue, .areas'), field => field.textContent);
+    const keywords = [...text, el.dataset.keywords, ...areas, ...areas.map(area => synonyms[area] || '')];
+    return {el, areas, venue, text: normalize(keywords.join(' '))};
   });
+  // Match venue names exactly so a CHI search excludes TOCHI and words like "China".
+  const venues = new Set(entries.map(entry => entry.venue).filter(Boolean));
   const selectedCount = entries.filter(({el}) => el.hasAttribute('data-selected')).length;
   scope.querySelector('[value="Selected"]').textContent = `Selected papers (${selectedCount})`;
   scope.querySelector('[value="All"]').textContent = `All papers (${entries.length})`;
   function render() {
     const words = normalize(query.value).split(/\s+/).filter(Boolean);
     let count = 0;
-    for (const {el, areas, text} of entries) {
+    for (const {el, areas, venue, text} of entries) {
       const included = scope.value === 'All' || (scope.value === 'Selected' ? el.hasAttribute('data-selected') : areas.includes(scope.value));
-      el.hidden = !(included && words.every(word => text.includes(word)));
+      const matches = words.every(word => venues.has(word) ? venue === word : text.includes(word));
+      el.hidden = !(included && matches);
       if (!el.hidden) count++;
     }
     status.textContent = `${count} ${count === 1 ? 'paper' : 'papers'} shown`;

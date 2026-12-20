@@ -92,6 +92,7 @@ main.shell { padding-block: clamp(2.15rem, 4.5vw, 3.8rem) 1rem; min-height: 72vh
 .paper figure a { max-width: 100%; width: fit-content; display: block; cursor: zoom-in; }
 .paper figure img { width: auto; height: auto; max-width: 100%; max-height: 11.5rem; }
 .paper-info { min-width: 0; }
+.paper-info:only-child { grid-column: 1 / -1; }
 .paper h3 { font-size: 1.31rem; line-height: 1.36; }
 .paper h3 a { color: var(--ink); text-decoration: none; }
 .paper h3 a:hover { text-decoration: underline; color: var(--link); }
