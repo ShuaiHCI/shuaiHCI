@@ -17,4 +17,6 @@ The homepage presents human–AI collaboration and hybrid intelligence through r
 | `Human-AI Collaboration` | Collaborative roles, interaction mechanisms, deliberation, and complementary contributions. |
 | `AI4Science / Social Science` | AI-assisted scientific work and agent-mediated social inquiry. An empirical user study alone is not enough for this label. |
 
-Use multiple areas when supported by the paper. The full archive includes every paper. Add the `data-selected` attribute to representative papers, keep the visible research areas in the summary in sync, and include the teaser image’s intrinsic width and height. The publication search lives in `personal_webpage_files/publications.js`.
+List the primary research area first in `data-areas`. It sets the paper’s dot color on the timeline. The topic filters match every area listed. Include the four-digit publication year in each `.venue` so `personal_webpage_files/publications.js` can place the paper on the timeline.
+
+Add `data-selected` to representative papers. Keep the research areas in the summary in sync with the tags and include the teaser image’s intrinsic width and height when a figure is available.

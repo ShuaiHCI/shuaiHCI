@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Publications by Shuai Ma and collaborators. Search by title, author or research area.">
+  <meta name="description" content="Publications by Shuai Ma and collaborators. Explore selected and recent work by research area and year.">
   <title>Publications | Shuai Ma</title>
   <link rel="icon" href="./personal_webpage_files/interaction.svg" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="./personal_webpage_files/academic-pages.css">
@@ -21,27 +21,37 @@
       </nav>
     </div>
   </header>
-  <main id="main" class="shell" tabindex="-1">
-      <section id="publications" class="bibliography" aria-labelledby="pub-title">
-        <h1 id="pub-title">Publications</h1>
-        <div class="paper-tools" hidden>
-          <label class="filter-field"><span class="sr-only">Publication selection or research area</span><select id="scope" aria-controls="papers">
-              <option value="Selected">Selected papers</option>
-              <option value="All">All papers</option>
-              <optgroup label="Research areas">
-                <option value="User Modeling">User modeling &amp; understanding</option>
-                <option value="Trust Calibration">Human–AI trust calibration</option>
-                <option value="Explainable AI">Explainable AI</option>
-                <option value="Human-AI Collaboration">Human–AI collaboration</option>
-                <option value="AI4Science / Social Science">AI4Science / Social Science</option>
-              </optgroup>
-            </select></label>
-          <label class="search-field"><span class="sr-only">Search publications by title, author, venue or research area</span><input type="search" id="query" aria-controls="papers" placeholder="Search papers" autocomplete="off"></label>
+  <main id="main" tabindex="-1">
+    <section id="publications" class="bibliography" aria-labelledby="pub-title">
+      <div class="pub-overview">
+        <div class="shell pub-intro">
+          <div>
+            <h1 id="pub-title">Publications</h1>
+            <div class="topics" role="group" aria-label="Browse all papers by research area" hidden>
+              <button type="button" data-area="Human-AI Collaboration" aria-pressed="false">Human–AI Collaboration</button>
+              <button type="button" data-area="User Modeling" aria-pressed="false">User Modeling</button>
+              <button type="button" data-area="Trust Calibration" aria-pressed="false">Trust Calibration</button>
+              <button type="button" data-area="Explainable AI" aria-pressed="false">Explainable AI</button>
+              <button type="button" data-area="AI4Science / Social Science" aria-pressed="false">AI4Science / Social Science</button>
+            </div>
+          </div>
+          <div class="timeline" role="group" aria-label="All publications by year. Choose a year to filter or a dot to jump to a paper." hidden>
+            <a class="skip" href="#paper-views">Skip timeline</a>
+          </div>
         </div>
-        <p class="sr-only" id="result-count" role="status" aria-live="polite"></p>
-        <div class="empty" hidden><p>No papers match this search.</p><button type="button" class="reset">Clear filters</button></div>
+      </div>
+      <div class="shell pub-list">
+        <div class="pub-bar">
+          <div id="paper-views" role="group" aria-label="Show publications" tabindex="-1" hidden>
+            <button type="button" aria-pressed="true" aria-controls="papers" value="selected">Selected</button>
+            <button type="button" aria-pressed="false" aria-controls="papers" value="all">All</button>
+          </div>
+          <button type="button" class="clear-filter" hidden>Clear filter <span aria-hidden="true">×</span></button>
+          <a class="scholar" href="https://scholar.google.com/citations?hl=en&amp;user=qajd8BYAAAAJ">Google Scholar <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5 12.5 3.5M4 3.5h8.5V12"/></svg></a>
+        </div>
+        <p class="sr-only" role="status" id="pub-status"></p>
         <div id="papers">
-        <article class="paper" data-areas="Explainable AI|Human-AI Collaboration" data-keywords="PARSE" data-selected>
+        <article class="paper" data-areas="Explainable AI|Human-AI Collaboration" data-selected>
           <figure><a href="./personal_webpage_files/paper_teaser/parse.png" aria-label="View full-size figure: PARSE overview"><img loading="lazy" decoding="async" src="./personal_webpage_files/paper_teaser/parse.png" width="2032" height="788" alt="PARSE connects an agent’s actions to changes in its results and the reasons behind them."></a></figure>
           <div class="paper-info">
             <p class="venue">IUI 2027</p>
@@ -56,7 +66,7 @@
             </div>
           </div>
         </article>
-        <article class="paper" data-areas="User Modeling|Human-AI Collaboration" data-keywords="CQ" data-selected>
+        <article class="paper" data-areas="Human-AI Collaboration|User Modeling" data-selected>
           <figure><a href="./personal_webpage_files/paper_teaser/CQ.png" aria-label="View full-size figure: Intent inference and clarification strategies"><img loading="lazy" decoding="async" src="./personal_webpage_files/paper_teaser/CQ.png" width="2004" height="512" alt="Three ways an LLM can clarify an ambiguous request through confirmation, candidate selection, or an open question."></a></figure>
           <div class="paper-info">
             <p class="venue">IUI 2027</p>
@@ -71,122 +81,17 @@
             </div>
           </div>
         </article>
-        <article class="paper" data-areas="User Modeling" data-selected>
-          <div class="paper-info">
-            <p class="venue">CHI 2027</p>
-            <h3>Beyond Refresh: Analyzing Data Updates in Dashboards</h3>
-            <p class="authors">Qian Zhu, Yifan Wang, Leni Yang, Liwenhan Xie, Yihan Hou, Chengbo Zheng, <strong>Shuai Ma*</strong>. (*&nbsp;corresponding&nbsp;author)</p>
-            <div class="paper-actions">
-              <details><summary aria-label="Summary of Beyond Refresh: Analyzing Data Updates in Dashboards">Summary</summary>
-                <p>DashSignal shows what changed across a dashboard after a refresh and lets users compare earlier views. In a study with 12 dashboard users, participants selectively explored updates, suggesting that dashboards should surface key changes first and offer detailed comparisons on demand.</p>
-              </details>
-            </div>
-          </div>
-        </article>
-        <article class="paper" data-areas="Human-AI Collaboration">
-          <div class="paper-info">
-            <p class="venue">CHI 2027</p>
-            <h3>Generative Augmentation for Diagram-based Causal Reasoning in Economics Learning</h3>
-            <p class="authors">Yupei Luo, Zeyuan Huang, Jiacheng Liu, <strong>Shuai Ma</strong>, Yunhai Wang, Qian Zhu.</p>
-            <div class="paper-actions">
-              <details><summary aria-label="Summary of Generative Augmentation for Diagram-based Causal Reasoning in Economics Learning">Summary</summary>
-                <p>We turn static economics diagrams into interactive models that let learners change assumptions and trace the effects across related markets. Feedback from 12 learners and 12 instructors pointed to the value of seeing intermediate steps and testing predictions across linked diagrams.</p>
-              </details>
-            </div>
-          </div>
-        </article>
-        <article class="paper" data-areas="User Modeling|Human-AI Collaboration">
-          <div class="paper-info">
-            <p class="venue">CHI 2027</p>
-            <h3>Same Stories, Different Journeys: Exploring Persona-Grounded Conversational Agents for Supporting Career Exploration with Peers' Posts</h3>
-            <p class="authors">Pengping Tan, Baoquan Zhao, <strong>Shuai Ma</strong>, Zhenhui Peng.</p>
-            <div class="paper-actions">
-              <details><summary aria-label="Summary of Same Stories, Different Journeys: Exploring Persona-Grounded Conversational Agents for Supporting Career Exploration with Peers' Posts">Summary</summary>
-                <p>JobMate lets job seekers talk to AI personas based on peers’ accounts of their job searches. In a study with 24 participants, these conversations helped users choose relevant stories, ask follow-up questions, and articulate their own career preferences.</p>
-              </details>
-            </div>
-          </div>
-        </article>
-        <article class="paper" data-areas="Trust Calibration|Explainable AI">
-          <div class="paper-info">
-            <p class="venue">CHI 2027</p>
-            <h3>Many Citations, Shared Evidence: Undisclosed Citation Dependence in Search-Augmented LLM Answers and What Disclosure Changes</h3>
-            <p class="authors">Yuxuan Du, Phongsakon Mark Konrad, <strong>Shuai Ma</strong>, Qiao Jin, Xinru Wang, Zhuoran Lu.</p>
-            <div class="paper-actions">
-              <details><summary aria-label="Summary of Many Citations, Shared Evidence: Undisclosed Citation Dependence in Search-Augmented LLM Answers and What Disclosure Changes">Summary</summary>
-                <p>An audit of 1,797 AI answers found that different citations often drew on the same evidence, usually without disclosing the overlap. In a randomized experiment with 231 participants, showing which citations shared evidence led people to retain more confidence in their initial judgments.</p>
-              </details>
-            </div>
-          </div>
-        </article>
         <article class="paper" data-areas="User Modeling">
+          <figure><a href="./personal_webpage_files/paper_teaser/fortunetelling.png" aria-label="View full-size figure: Understanding Fortunetelling with Large Language Models in China: User Practices, Perceptions, and Impacts on Beliefs and Decisions"><img loading="lazy" decoding="async" src="./personal_webpage_files/paper_teaser/fortunetelling.png" width="1655" height="683" alt=""></a></figure>
           <div class="paper-info">
-            <p class="venue">CHI 2027</p>
-            <h3>Peerception: Scaffolding Critical Paper Reading with Open Peer Review</h3>
-            <p class="authors">Le Chen, Yinrui Huang, Zihang Han, Shiwei Wu, Xueyang Wu, <strong>Shuai Ma</strong>, Zhenhui Peng.</p>
+            <p class="venue">ICWSM 2027</p>
+            <h3><a href="./personal_webpage_files/paper_pdf/fortunetelling.pdf">Understanding Fortunetelling with Large Language Models in China: User Practices, Perceptions, and Impacts on Beliefs and Decisions</a></h3>
+            <p class="authors">Xueer Lin, Chenyu Li, <strong>Shuai Ma</strong>, Yuhan Lyu, and Zhenhui Peng.</p>
             <div class="paper-actions">
-              <details><summary aria-label="Summary of Peerception: Scaffolding Critical Paper Reading with Open Peer Review">Summary</summary>
-                <p>Peerception connects reviewers’ concerns to specific passages in a paper and prompts readers to evaluate the authors’ responses. In a study with 16 participants, readers identified issues and explained their reasoning more effectively with Peerception than with OpenReview alone.</p>
-              </details>
-            </div>
-          </div>
-        </article>
-        <article class="paper" data-areas="User Modeling|Explainable AI|Human-AI Collaboration">
-          <div class="paper-info">
-            <p class="venue">CHI 2027</p>
-            <h3>Towards State-Aware Diagnostic Collaboration: Advancing Understandable and Steerable Physician-LLM Collaborative Reasoning</h3>
-            <p class="authors">Yuansong Xu, Yichao Zhu, Yucheng Liu, Ziyu Zhou, Siman Wang, Shenghan Gao, Xiaofeng Dou, <strong>Shuai Ma</strong>, Hanlu Li, Chang Jiang, Xiao Zhang, Wenzhe Zhou, Quan Li.</p>
-            <div class="paper-actions">
-              <details><summary aria-label="Summary of Towards State-Aware Diagnostic Collaboration: Advancing Understandable and Steerable Physician-LLM Collaborative Reasoning">Summary</summary>
-                <p>We studied how physicians and language models reason together as a diagnostic conversation unfolds. Our system tracks and displays shifts in reasoning so physicians can spot premature agreement and steer the model toward alternatives that may have been overlooked.</p>
-              </details>
-            </div>
-          </div>
-        </article>
-        <article class="paper" data-areas="User Modeling">
-          <div class="paper-info">
-            <p class="venue">CHI 2027</p>
-            <h3>Beyond Visible Toxicity: A Dynamic Process Framework of Player States and Interaction in MOBA Games</h3>
-            <p class="authors">Kangyu Yuan, Ziteng Wu, Tianrun Qiu, Hanfang Lyu, Dingdong Liu, Bastian Kordyaka, Zhenhui Peng, <strong>Shuai Ma</strong>, Xiaojuan Ma.</p>
-            <div class="paper-actions">
-              <details><summary aria-label="Summary of Beyond Visible Toxicity: A Dynamic Process Framework of Player States and Interaction in MOBA Games">Summary</summary>
-                <p>We interviewed 40 League of Legends players as they watched replays of their matches. Their accounts revealed how small shifts in emotion shaped their reactions to later events, sometimes escalating conflict and sometimes restoring cooperation.</p>
-              </details>
-            </div>
-          </div>
-        </article>
-        <article class="paper" data-areas="User Modeling">
-          <div class="paper-info">
-            <p class="venue">CHI 2027</p>
-            <h3>How the Hands Guide the Feet: Designing Cross-Limb Vibrotactile Cueing for Parkinson’s Rehabilitation Training</h3>
-            <p class="authors">Xinjin Li, Wenjie Wang, Houzhen Tuo, Mengfei Lv, Nianlong Li, <strong>Shuai Ma</strong>, Xiangmin Fan, Wei Sun, Teng Han, Feng Tian, Xiaojuan Ma.</p>
-            <div class="paper-actions">
-              <details><summary aria-label="Summary of How the Hands Guide the Feet: Designing Cross-Limb Vibrotactile Cueing for Parkinson’s Rehabilitation Training">Summary</summary>
-                <p>We designed a wearable system that coordinates vibrations at the wrists and feet to guide walking. In a 21-person study, wrist cues improved arm swing and gait, and participants preferred coordinated hand and foot cues to foot cues alone.</p>
-              </details>
-            </div>
-          </div>
-        </article>
-        <article class="paper" data-areas="Human-AI Collaboration|AI4Science / Social Science">
-          <div class="paper-info">
-            <p class="venue">CHI 2027</p>
-            <h3>MetaphorBridge: Supporting Interdisciplinary Visual Metaphor Design for Science Illustration</h3>
-            <p class="authors">Ziyao Zhang, Rui Zhang, Yi Hua, Zhida Sun, <strong>Shuai Ma</strong>, Yunhai Wang, Qian Zhu.</p>
-            <div class="paper-actions">
-              <details><summary aria-label="Summary of MetaphorBridge: Supporting Interdisciplinary Visual Metaphor Design for Science Illustration">Summary</summary>
-                <p>MetaphorBridge lets illustrators revisit the links between scientific concepts and visual metaphors as they compose an image. In a study with 12 participants, users found it more helpful than a conversational AI tool for finding suitable metaphors and exploring alternative designs.</p>
-              </details>
-            </div>
-          </div>
-        </article>
-        <article class="paper" data-areas="User Modeling|Human-AI Collaboration">
-          <div class="paper-info">
-            <p class="venue">CHI 2027</p>
-            <h3>Who Drives the Story? Exploring Narrative Modes in Generative Text Adventures for Second-Language Vocabulary Learning</h3>
-            <p class="authors">Fei Lyu, Guo Chen, <strong>Shuai Ma</strong>, Wenhui Kang, Teng Han, Nianlong Li, Feng Tian.</p>
-            <div class="paper-actions">
-              <details><summary aria-label="Summary of Who Drives the Story? Exploring Narrative Modes in Generative Text Adventures for Second-Language Vocabulary Learning">Summary</summary>
-                <p>In a study with 60 English learners, all four narrative modes improved vocabulary performance. Branching stories led to greater gains in recognizing word meanings than linear stories, while co-creating the story through free text led to greater gains in contextual recall than either format.</p>
+              <a href="./personal_webpage_files/paper_pdf/fortunetelling.pdf">PDF</a>
+              <details><summary aria-label="Summary of Understanding Fortunetelling with Large Language Models in China: User Practices, Perceptions, and Impacts on Beliefs and Decisions">Summary</summary>
+                <p>This paper examines why people use LLMs for fortunetelling and how such interactions affect them. Through an analysis of 1,045 Chinese social media posts and interviews with 20 users, the study finds that LLM fortunetelling is used less for accurate prediction than for coping with uncertainty and seeking emotional support. Although it rarely changes users’ major beliefs or decisions, it can subtly shift their mindset and lead to small behavioral adjustments.</p>
+                <p class="areas">Research areas: User modeling &amp; understanding.</p>
               </details>
             </div>
           </div>
@@ -239,7 +144,7 @@
         <article class="paper" data-areas="Explainable AI|Human-AI Collaboration">
           <figure><a href="./personal_webpage_files/paper_teaser/XAgen.png" aria-label="View full-size figure: XAgen: Designing Explainability Support for Failure Detection and Correction in Multi-Agent Workflows"><img loading="lazy" decoding="async" src="./personal_webpage_files/paper_teaser/XAgen.png" width="1382" height="685" alt=""></a></figure>
           <div class="paper-info">
-            <p class="venue">Design and Artificial Intelligence</p>
+            <p class="venue">Design and Artificial Intelligence 2026</p>
             <h3><a href="./personal_webpage_files/paper_pdf/XAgen.pdf">XAgen: Designing Explainability Support for Failure Detection and Correction in Multi-Agent Workflows</a></h3>
             <p class="authors">Xinru Wang, Zhuoran Lu, <strong>Shuai Ma</strong>, Ming Yin, Eunyee Koh, Mustafa Doga Dogan.</p>
             <div class="paper-actions">
@@ -247,21 +152,6 @@
               <details><summary aria-label="Summary of XAgen: Designing Explainability Support for Failure Detection and Correction in Multi-Agent Workflows">Summary</summary>
                 <p>This paper presents XAgen, a framework for designing explainability support in multi-agent workflows. It addresses the challenge of failure detection and correction by providing transparent and interpretable insights into agent behaviors and decisions.</p>
                 <p class="areas">Research areas: Explainable AI, Human–AI collaboration.</p>
-              </details>
-            </div>
-          </div>
-        </article>
-        <article class="paper" data-areas="User Modeling">
-          <figure><a href="./personal_webpage_files/paper_teaser/fortunetelling.png" aria-label="View full-size figure: Understanding Fortunetelling with Large Language Models in China: User Practices, Perceptions, and Impacts on Beliefs and Decisions"><img loading="lazy" decoding="async" src="./personal_webpage_files/paper_teaser/fortunetelling.png" width="1655" height="683" alt=""></a></figure>
-          <div class="paper-info">
-            <p class="venue">ICWSM 2027</p>
-            <h3><a href="./personal_webpage_files/paper_pdf/fortunetelling.pdf">Understanding Fortunetelling with Large Language Models in China: User Practices, Perceptions, and Impacts on Beliefs and Decisions</a></h3>
-            <p class="authors">Xueer Lin, Chenyu Li, <strong>Shuai Ma</strong>, Yuhan Lyu, and Zhenhui Peng.</p>
-            <div class="paper-actions">
-              <a href="./personal_webpage_files/paper_pdf/fortunetelling.pdf">PDF</a>
-              <details><summary aria-label="Summary of Understanding Fortunetelling with Large Language Models in China: User Practices, Perceptions, and Impacts on Beliefs and Decisions">Summary</summary>
-                <p>This paper examines why people use LLMs for fortunetelling and how such interactions affect them. Through an analysis of 1,045 Chinese social media posts and interviews with 20 users, the study finds that LLM fortunetelling is used less for accurate prediction than for coping with uncertainty and seeking emotional support. Although it rarely changes users’ major beliefs or decisions, it can subtly shift their mindset and lead to small behavioral adjustments.</p>
-                <p class="areas">Research areas: User modeling &amp; understanding.</p>
               </details>
             </div>
           </div>
@@ -311,7 +201,7 @@
             </div>
           </div>
         </article>
-        <article class="paper" data-areas="User Modeling|AI4Science / Social Science">
+        <article class="paper" data-areas="AI4Science / Social Science|User Modeling">
           <figure><a href="./personal_webpage_files/paper_teaser/PriorWeaver.png" aria-label="View full-size figure: PriorWeaver: Prior Elicitation via Iterative Dataset Construction"><img loading="lazy" decoding="async" src="./personal_webpage_files/paper_teaser/PriorWeaver.png" width="1605" height="747" alt=""></a></figure>
           <div class="paper-info">
             <p class="venue">CHI 2026</p>
@@ -326,7 +216,7 @@
             </div>
           </div>
         </article>
-        <article class="paper" data-areas="User Modeling|AI4Science / Social Science">
+        <article class="paper" data-areas="AI4Science / Social Science|User Modeling">
           <figure><a href="./personal_webpage_files/paper_teaser/Echo_of_norms.png" aria-label="View full-size figure: Echoes of Norms: Investigating Counterspeech Bots&#x27; Influence on Bystanders in Online Communities"><img loading="lazy" decoding="async" src="./personal_webpage_files/paper_teaser/Echo_of_norms.png" width="1052" height="965" alt=""></a></figure>
           <div class="paper-info">
             <p class="venue">CHI 2026</p>
@@ -371,7 +261,7 @@
             </div>
           </div>
         </article>
-        <article class="paper" data-areas="User Modeling" data-keywords="N-back visual search">
+        <article class="paper" data-areas="User Modeling">
           <figure><a href="./personal_webpage_files/paper_teaser/decoding_CognitiveLoad.png" aria-label="View full-size figure: Eye-tracking experiment design"><img loading="lazy" decoding="async" src="./personal_webpage_files/paper_teaser/decoding_CognitiveLoad.png" width="1394" height="408" alt="Timeline of the N-back memory tasks and visual search tasks at three difficulty levels."></a></figure>
           <div class="paper-info">
             <p class="venue">ETRA 2025</p>
@@ -491,7 +381,7 @@
             </div>
           </div>
         </article>
-        <article class="paper" data-areas="User Modeling|Trust Calibration|Human-AI Collaboration" data-selected>
+        <article class="paper" data-areas="Trust Calibration|User Modeling|Human-AI Collaboration" data-selected>
           <figure><a href="./personal_webpage_files/paper_teaser/calibration.png" aria-label="View full-size figure: &quot;Are You Really Sure?&quot; Understanding the Effects of Human Self-Confidence Calibration in AI-Assisted Decision Making"><img loading="lazy" decoding="async" src="./personal_webpage_files/paper_teaser/calibration.png" width="1313" height="799" alt=""></a></figure>
           <div class="paper-info">
             <p class="venue">CHI 2024</p>
@@ -536,7 +426,7 @@
             </div>
           </div>
         </article>
-        <article class="paper" data-areas="Human-AI Collaboration|AI4Science / Social Science">
+        <article class="paper" data-areas="AI4Science / Social Science|Human-AI Collaboration">
           <figure><a href="./personal_webpage_files/paper_teaser/humanAIFE.png" aria-label="View full-size figure: Towards Feature Engineering with Human and AI&#x27;s Knowledge: Understanding Data Science Practitioners&#x27; Perceptions in Human&amp;AI-Assisted Feature Engineering Design"><img loading="lazy" decoding="async" src="./personal_webpage_files/paper_teaser/humanAIFE.png" width="2569" height="1091" alt=""></a></figure>
           <div class="paper-info">
             <p class="venue">DIS 2024</p>
@@ -581,7 +471,7 @@
             </div>
           </div>
         </article>
-        <article class="paper" data-areas="User Modeling|Trust Calibration|Human-AI Collaboration" data-selected>
+        <article class="paper" data-areas="Trust Calibration|User Modeling|Human-AI Collaboration" data-selected>
           <figure><a href="./personal_webpage_files/paper_teaser/human_ai_CL.png" aria-label="View full-size figure: Who Should I Trust: AI or Myself? Leveraging Human and AI Correctness Likelihood to Promote Appropriate Trust in AI-Assisted Decision-Making"><img loading="lazy" decoding="async" src="./personal_webpage_files/paper_teaser/human_ai_CL.png" width="1189" height="483" alt=""></a></figure>
           <div class="paper-info">
             <p class="venue">CHI 2023</p>
@@ -596,7 +486,7 @@
             </div>
           </div>
         </article>
-        <article class="paper" data-areas="Human-AI Collaboration|AI4Science / Social Science">
+        <article class="paper" data-areas="AI4Science / Social Science|Human-AI Collaboration">
           <figure><a href="./personal_webpage_files/paper_teaser/retrolens.png" aria-label="View full-size figure: RetroLens: A Human-AI Collaborative System for Multi-step Retrosynthetic Route Planning"><img loading="lazy" decoding="async" src="./personal_webpage_files/paper_teaser/retrolens.png" width="1319" height="481" alt=""></a></figure>
           <div class="paper-info">
             <p class="venue">CHI 2023</p>
@@ -611,7 +501,7 @@
             </div>
           </div>
         </article>
-        <article class="paper" data-areas="User Modeling|Human-AI Collaboration">
+        <article class="paper" data-areas="Human-AI Collaboration|User Modeling">
           <figure><a href="./personal_webpage_files/paper_teaser/aeser.png" aria-label="View full-size figure: Competent but Rigid: Identifying the Gap in Empowering AI to Participate Equally in Group Decision-Making"><img loading="lazy" decoding="async" src="./personal_webpage_files/paper_teaser/aeser.png" width="1008" height="392" alt=""></a></figure>
           <div class="paper-info">
             <p class="venue">CHI 2023</p>
@@ -762,7 +652,8 @@
           </div>
         </article>
         </div>
-      </section>
+      </div>
+    </section>
   </main>
   <footer class="shell"><span>© 2022–2026 Shuai Ma</span><a href="#top">Back to top ↑</a></footer>
 </body>
