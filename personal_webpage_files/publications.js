@@ -8,7 +8,7 @@
   const papers = Array.from(document.querySelectorAll('#papers .paper'), article => {
     const venue = article.querySelector('.venue');
     const areas = article.dataset.areas.split('|');
-    const year = Number(venue.textContent.match(/\b(?:19|20)\d{2}\b/)?.[0]);
+    const year = Number(venue.querySelector('time[datetime]')?.dateTime ?? venue.textContent.match(/\b(?:19|20)\d{2}\b/)?.[0]);
     return { article, venue, areas, year, selected: article.hasAttribute('data-selected') };
   });
 
