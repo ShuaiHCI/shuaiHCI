@@ -4,6 +4,11 @@
   const views = document.getElementById('paper-views');
   const clear = document.querySelector('.clear-filter');
   const status = document.getElementById('pub-status');
+  const selectedOnly = document.getElementById('publications').hasAttribute('data-selected-only');
+  const browseView = selectedOnly ? 'selected' : 'all';
+  if (selectedOnly) {
+    document.querySelectorAll('#papers .paper:not([data-selected])').forEach(article => article.remove());
+  }
   const labels = new Map(Array.from(topics.children, b => [b.dataset.area, b.textContent]));
   const papers = Array.from(document.querySelectorAll('#papers .paper'), article => {
     const venue = article.querySelector('.venue');
@@ -12,7 +17,11 @@
     return { article, venue, areas, year, selected: article.hasAttribute('data-selected') };
   });
 
-  // The timeline always shows the whole archive. One dot per paper, even for overlapping topics.
+  for (const button of topics.children) {
+    button.hidden = !papers.some(p => p.areas.includes(button.dataset.area));
+  }
+
+  // One dot per available paper, even for overlapping topics.
   const years = papers.map(p => p.year).filter(Boolean);
   const firstYear = Math.min(...years);
   const lastYear = Math.max(...years);
@@ -42,7 +51,7 @@
       dot.className = 'paper-dot';
       dot.setAttribute('aria-label', paper.venue.textContent + ' — ' + title.textContent);
       dot.addEventListener('click', () => {
-        if (paper.article.hidden) render('all');
+        if (paper.article.hidden) render(browseView);
         tooltip.hidden = true;
         title.tabIndex = -1;
         title.focus({ preventScroll: true });
@@ -81,7 +90,6 @@
     tooltip.style.top = (y > 8 ? y : rect.bottom + 10) + 'px';
   }
 
-  // Choosing a topic or year browses that part of the full archive, including unselected papers.
   let activeFilter = null;
   function render(view, filter = null) {
     const area = filter?.dataset.area;
@@ -106,16 +114,18 @@
 
   for (const button of views.children) button.addEventListener('click', () => render(button.value));
   for (const button of document.querySelectorAll('.topics button, button.year')) {
-    button.addEventListener('click', () => render('all', activeFilter === button ? null : button));
+    button.addEventListener('click', () => render(browseView, activeFilter === button ? null : button));
   }
   clear.addEventListener('click', () => {
-    render('all');
-    views.querySelector('[value="all"]').focus({ preventScroll: true });
+    const target = selectedOnly ? activeFilter : views.querySelector('[value="all"]');
+    render(browseView);
+    target?.focus({ preventScroll: true });
   });
   window.addEventListener('scroll', hidePreview, { passive: true });
   window.addEventListener('resize', hidePreview);
   timeline.addEventListener('keydown', event => { if (event.key === 'Escape') hidePreview(); });
 
   render('selected');
-  topics.hidden = timeline.hidden = views.hidden = false;
+  topics.hidden = timeline.hidden = false;
+  views.hidden = selectedOnly;
 })();

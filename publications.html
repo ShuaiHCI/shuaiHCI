@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Publications by Shuai Ma and collaborators. Explore selected and recent work by research area and year.">
+  <meta name="description" content="Explore selected publications by Shuai Ma and collaborators by research area and year.">
   <title>Publications | Shuai Ma</title>
   <link rel="icon" href="./personal_webpage_files/interaction.svg" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="./personal_webpage_files/academic-pages.css">
-  <script src="./personal_webpage_files/publications.js?v=2" defer></script>
+  <link rel="stylesheet" href="./personal_webpage_files/academic-pages.css?v=3">
+  <script src="./personal_webpage_files/publications.js?v=3" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -22,12 +22,12 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section id="publications" class="bibliography" aria-labelledby="pub-title">
+    <section id="publications" class="bibliography" aria-labelledby="pub-title" data-selected-only>
       <div class="pub-overview">
         <div class="shell pub-intro">
           <div>
             <h1 id="pub-title">Publications</h1>
-            <div class="topics" role="group" aria-label="Browse all papers by research area" hidden>
+            <div class="topics" role="group" aria-label="Browse papers by research area" hidden>
               <button type="button" data-area="Human-AI Collaboration" aria-pressed="false">Human–AI Collaboration</button>
               <button type="button" data-area="User Modeling" aria-pressed="false">User Modeling</button>
               <button type="button" data-area="Trust Calibration" aria-pressed="false">Trust Calibration</button>
@@ -35,13 +35,14 @@
               <button type="button" data-area="AI4Science / Social Science" aria-pressed="false">AI4Science / Social Science</button>
             </div>
           </div>
-          <div class="timeline" role="group" aria-label="All publications by year. Choose a year to filter or a dot to jump to a paper." hidden>
-            <a class="skip" href="#paper-views">Skip timeline</a>
+          <div class="timeline" role="group" aria-label="Publications by year. Choose a year to filter or a dot to jump to a paper." hidden>
+            <a class="skip" href="#papers">Skip timeline</a>
           </div>
         </div>
       </div>
       <div class="shell pub-list">
         <div class="pub-bar">
+          <h2 class="selected-heading">Selected papers</h2>
           <div id="paper-views" role="group" aria-label="Show publications" tabindex="-1" hidden>
             <button type="button" aria-pressed="true" aria-controls="papers" value="selected">Selected</button>
             <button type="button" aria-pressed="false" aria-controls="papers" value="all">All</button>
@@ -50,7 +51,7 @@
           <a class="scholar" href="https://scholar.google.com/citations?hl=en&amp;user=qajd8BYAAAAJ">Google Scholar <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5 12.5 3.5M4 3.5h8.5V12"/></svg></a>
         </div>
         <p class="sr-only" role="status" id="pub-status"></p>
-        <div id="papers">
+        <div id="papers" tabindex="-1">
         <article class="paper" data-areas="Explainable AI|Human-AI Collaboration" data-selected>
           <figure><a href="./personal_webpage_files/paper_teaser/parse.png" aria-label="View full-size figure: PARSE overview"><img loading="lazy" decoding="async" src="./personal_webpage_files/paper_teaser/parse.png" width="2032" height="788" alt="PARSE connects an agent’s actions to changes in its results and the reasons behind them."></a></figure>
           <div class="paper-info">

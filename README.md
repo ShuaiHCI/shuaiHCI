@@ -20,3 +20,7 @@ The homepage presents human–AI collaboration and hybrid intelligence through r
 List the primary research area first in `data-areas`. It sets the paper’s dot color on the timeline. The topic filters match every area listed. Include the four-digit publication year in each `.venue` so `personal_webpage_files/publications.js` can place the paper on the timeline.
 
 Add `data-selected` to representative papers. Keep the research areas in the summary in sync with the tags and include the teaser image’s intrinsic width and height when a figure is available.
+
+### Temporary selected-only view
+
+Remove `data-selected-only` from the Publications section in `publications.html` to restore the Selected and All tabs, full timeline, and filters. The original paper entries and files are still in place. To restore the two related News items, remove `hidden` from the entries for “Living Inside the Black Box” and “adaptive prompt elicitation” in `news.html`.

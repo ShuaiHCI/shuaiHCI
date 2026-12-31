@@ -127,6 +127,14 @@ main.shell { padding-block: clamp(2.15rem, 4.5vw, 3.8rem) 1rem; min-height: 72vh
 
 /* Publications */
 .bibliography { min-height: 72vh; }
+.bibliography[data-selected-only] .paper:not([data-selected]),
+.bibliography:not([data-selected-only]) .selected-heading { display: none; }
+.selected-heading {
+  margin: 0;
+  padding-block: .8rem;
+  font-size: clamp(1.05rem, 4.5vw, 1.3rem);
+  color: var(--indigo);
+}
 .bibliography button { padding: 0; border: 0; background: transparent; color: inherit; }
 .bibliography [data-area="Human-AI Collaboration"] { --dot: var(--collaboration); }
 .bibliography [data-area="User Modeling"] { --dot: var(--modeling); }
